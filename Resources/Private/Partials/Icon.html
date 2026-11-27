@@ -1,0 +1,7 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+<f:comment>
+    Bootstrap icon from Resources/Public/Icons/sprite.svg (build: npm run icons in Build/chanathale_locations)
+    Arguments: name (symbol id), class (optional)
+</f:comment>
+<svg class="bi{f:if(condition: class, then: ' {class}')}" aria-hidden="true" focusable="false"><use href="{f:uri.resource(path: 'EXT:chanathale_locations/Resources/Public/Icons/sprite.svg')}#{name}"/></svg>
+</html>

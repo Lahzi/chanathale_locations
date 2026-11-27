@@ -13,6 +13,18 @@
             <trans-unit id="tt_content.chanathale_search_category">
                 <source>Kategorie</source>
             </trans-unit>
+            <trans-unit id="preview.category">
+                <source>Kategorie</source>
+            </trans-unit>
+            <trans-unit id="preview.radius">
+                <source>Umkreise</source>
+            </trans-unit>
+            <trans-unit id="preview.subcategories">
+                <source>Unterkategorien</source>
+            </trans-unit>
+            <trans-unit id="preview.noCategory">
+                <source>Keine Kategorie gewählt – die Suche zeigt keine Filter an.</source>
+            </trans-unit>
 
             <!-- tx_chanathale_location -->
             <trans-unit id="tx_chanathale_location">

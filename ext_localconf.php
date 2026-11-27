@@ -5,11 +5,11 @@ declare(strict_types=1);
 use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 
 call_user_func(function ($extKey) {
-    // Filter of the location search in the page URL (?radius=5&categories=2,3). Only the JavaScript reads
+    // Filter of the location search in the page URL (?radius=5&categories=2,3&location=4). Only the JavaScript reads
     // them, so they must not require a cHash (otherwise the reload ends in a 404).
     $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'] = array_values(array_unique(array_merge(
         $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'] ?? [],
-        ['radius', 'categories']
+        ['radius', 'categories', 'location']
     )));
 
     $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1770126525] = [

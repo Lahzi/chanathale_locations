@@ -1,0 +1,31 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module preview of the location search (Configuration/page.tsconfig).
+    {record} is the tt_content record, relations (category, radii, sub categories) are resolved.
+</f:comment>
+<f:variable name="lll" value="LLL:EXT:chanathale_locations/Resources/Private/Language/locallang_db.xlf:"/>
+<f:variable name="category" value="{record.chanathale_search_category}"/>
+<f:if condition="{category}">
+    <f:then>
+        <dl class="row mb-0">
+            <dt class="col-sm-4"><f:translate key="{lll}preview.category"/></dt>
+            <dd class="col-sm-8">{category.title}</dd>
+
+            <dt class="col-sm-4"><f:translate key="{lll}preview.radius"/></dt>
+            <dd class="col-sm-8">
+                <f:for each="{category.radius}" as="radius" iteration="iterator">{radius.title}<f:if condition="!{iterator.isLast}">, </f:if></f:for>
+                <f:if condition="{category.radius -> f:count()} == 0">–</f:if>
+            </dd>
+
+            <dt class="col-sm-4"><f:translate key="{lll}preview.subcategories"/></dt>
+            <dd class="col-sm-8 mb-0">
+                <f:for each="{category.subcategories}" as="subcategory" iteration="iterator">{subcategory.title}<f:if condition="!{iterator.isLast}">, </f:if></f:for>
+                <f:if condition="{category.subcategories -> f:count()} == 0">–</f:if>
+            </dd>
+        </dl>
+    </f:then>
+    <f:else>
+        <span class="badge badge-warning"><f:translate key="{lll}preview.noCategory"/></span>
+    </f:else>
+</f:if>
+</html>

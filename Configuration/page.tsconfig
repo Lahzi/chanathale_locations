@@ -1,0 +1,2 @@
+# Page module preview of the location search content element
+mod.web_layout.tt_content.preview.chanathalelocations_pinsearch = EXT:chanathale_locations/Resources/Private/Templates/Preview/Search.html

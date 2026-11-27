@@ -13,10 +13,10 @@
             action="search"
             pluginName="pinsearch"
             extensionName="ChanathaleLocations"
-            additionalAttributes="{data-location-search: '1', data-api-key: apiKey, data-map-id: mapId}"
+            additionalAttributes="{data-location-search: '1', data-api-key: apiKey, data-map-id: mapId, data-icon-sprite: '{f:uri.resource(path: \'EXT:chanathale_locations/Resources/Public/Icons/sprite.svg\')}'}"
     >
         <div class="grid">
-            <div class="g-col-12">
+            <div class="g-col-12 search-filter">
                 <div class="pt-3 px-3">
                     <div class="grid gap-3">
                         <div class="g-col-12 g-col-lg-4">
@@ -53,7 +53,17 @@
                     </div>
                 </div>
             </div>
-            <div class="g-col-12 g-col-lg-4">
+            <div class="g-col-12 d-lg-none px-3 view-toggle-bar">
+                <div class="btn-group w-100 view-toggle" role="group" aria-label="Ansicht">
+                    <button type="button" class="btn btn-outline-primary active" data-view="list" aria-pressed="true">
+                        <f:render partial="Icon" arguments="{name: 'list', class: 'me-1'}"/>Liste
+                    </button>
+                    <button type="button" class="btn btn-outline-primary" data-view="map" aria-pressed="false">
+                        <f:render partial="Icon" arguments="{name: 'map', class: 'me-1'}"/>Karte
+                    </button>
+                </div>
+            </div>
+            <div class="g-col-12 g-col-lg-4 results-column">
                 <div class="results-list">
                     <div class="d-flex justify-content-between align-items-center py-3 ps-3">
                         <div><span data-selector="result-count-label" aria-live="polite"></span></div>
@@ -71,8 +81,17 @@
                     </div>
                 </div>
             </div>
-            <div class="g-col-12 g-col-lg-8">
+            <div class="g-col-12 g-col-lg-8 map-column">
                 <div class="gmap" data-selector="map" style="height: 600px"></div>
+                <f:comment>Moved into the map controls by location-search.js</f:comment>
+                <div hidden>
+                    <button type="button" class="map-control-btn" data-selector="locate-button">
+                        <f:render partial="Icon" arguments="{name: 'locate'}"/><span>Mein Standort</span>
+                    </button>
+                    <button type="button" class="map-control-btn map-control-btn--primary" data-selector="area-search-button">
+                        <f:render partial="Icon" arguments="{name: 'search'}"/><span>In diesem Bereich suchen</span>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -92,20 +111,22 @@
                         <div class="loc-icon">{iterator.cycle}</div>
                         <div class="loc-card-body">
                             <div class="loc-name">{item.title}</div>
-                            <div class="loc-address"><i class="bi bi-geo text-muted me-1"></i>{item.address}</div>
+                            <div class="loc-address"><f:render partial="Icon" arguments="{name: 'geo', class: 'text-muted me-1'}"/>{item.address}</div>
                         </div>
-                        <div class="loc-dist"><i class="bi bi-arrows-expand-vertical me-1"></i><f:format.number decimals="1" decimalSeparator="," thousandsSeparator=".">{item.radius}</f:format.number> km</div>
+                        <div class="loc-dist"><f:render partial="Icon" arguments="{name: 'distance', class: 'me-1'}"/><f:format.number decimals="1" decimalSeparator="," thousandsSeparator=".">{item.radius}</f:format.number> km</div>
                     </div>
                     <div class="loc-tags">
                         <span class="loc-tag">Filiale</span>
-                        <span class="loc-tag"><i class="bi bi-star-fill text-warning me-1" style="font-size:.7rem"></i>4.8</span>
-                        <span class="loc-tag"><i class="bi bi-telephone me-1"></i>030 111 222</span>
-                        <span class="loc-tag"><i class="bi bi-calendar-week me-1"></i>Sa–So</span>
+                        <span class="loc-tag"><f:render partial="Icon" arguments="{name: 'star', class: 'text-warning me-1'}"/>4.8</span>
+                        <span class="loc-tag"><f:render partial="Icon" arguments="{name: 'phone', class: 'me-1'}"/>030 111 222</span>
+                        <span class="loc-tag"><f:render partial="Icon" arguments="{name: 'calendar', class: 'me-1'}"/>Sa–So</span>
                     </div>
                     <div class="loc-meta">
                         <span class="open-badge open">● Geöffnet</span>
-                        <span><i class="bi bi-info-circle"></i> Details</span>
-                        <span><i class="bi bi-arrow-right-short"></i> Route</span>
+                        <span><f:render partial="Icon" arguments="{name: 'info', class: 'me-1'}"/>Details</span>
+                        <a class="loc-route" href="https://www.google.com/maps/dir/?api=1&destination={item.latitude},{item.longitude}" target="_blank" rel="noopener">
+                            <f:render partial="Icon" arguments="{name: 'route', class: 'me-1'}"/>Route
+                        </a>
                     </div>
                 </div>
             </f:for>
