@@ -31,17 +31,7 @@ final class GoogleMapsPointColumnListener
         // Alle TCA-Tabellen durchsuchen nach renderType googleMaps
         $statements = [];
 
-        foreach ($GLOBALS['TCA'] as $tableName => $tableConfig) {
-            foreach ($tableConfig['columns'] ?? [] as $fieldName => $fieldConfig) {
-                if (($fieldConfig['config']['renderType'] ?? '') === 'googleMap') {
-                    $statements[] = sprintf(
-                        'CREATE TABLE %s (%s POINT DEFAULT NULL);',
-                        $tableName,
-                        $fieldName
-                    );
-                }
-            }
-        }
+
 
         if ($statements !== []) {
             $event->addSqlData(implode("\n", $statements));
