@@ -21,8 +21,9 @@ namespace Chanathale\ChanathaleLocations\Domain\Repository;
 use Chanathale\ChanathaleLocations\Domain\Model\Filter;
 use Chanathale\ChanathaleLocations\Domain\Model\Location;
 use Doctrine\DBAL\Exception;
-use Doctrine\DBAL\Query\QueryBuilder;
+use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Database\Query\Restriction\FrontendRestrictionContainer;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 use TYPO3\CMS\Extbase\Persistence\Repository;
@@ -38,6 +39,11 @@ class LocationRepository extends Repository
     private const EARTH_RADIUS_METERS = 6371000;
 
     /**
+     * Columns the result list may be sorted by (first one is the default)
+     */
+    private const ALLOWED_SORT_FIELDS = ['radius', 'title'];
+
+    /**
      * findByFilter
      * @param Filter $filter
      * @return QueryResultInterface|null
@@ -46,37 +52,52 @@ class LocationRepository extends Repository
     public function findByFilter (Filter $filter) : array {
         /** @var ConnectionPool $connectionPool */
         $connectionPool = GeneralUtility::makeInstance(ConnectionPool::class);
-        /** @var QueryBuilder $queryBuilder */
-        $queryBuilder = $connectionPool->getQueryBuilderForTable('tx_chanathale_location')->getConcreteQueryBuilder();
+        $queryBuilder = $connectionPool->getQueryBuilderForTable('tx_chanathale_location');
+        // deleted, hidden, start-/endtime and fe_group, like any other frontend query
+        $queryBuilder->setRestrictions(GeneralUtility::makeInstance(FrontendRestrictionContainer::class));
 
         // Distance in km between the stored coordinates and the search position. The POINTs are built
         // in the query, so latitude/longitude stay plain DECIMAL columns that TYPO3 can manage
         // (TYPO3's schema handling does not support spatial column types like POINT).
         $distance = sprintf(
-            'ST_Distance_Sphere(POINT(longitude, latitude), POINT(%s, %s), %d) / 1000 AS radius',
+            'ST_Distance_Sphere(POINT(%s, %s), POINT(%s, %s), %d) / 1000 AS %s',
+            $queryBuilder->quoteIdentifier('longitude'),
+            $queryBuilder->quoteIdentifier('latitude'),
             $queryBuilder->createNamedParameter((string)$filter->getLongitude()),
             $queryBuilder->createNamedParameter((string)$filter->getLatitude()),
-            self::EARTH_RADIUS_METERS
+            self::EARTH_RADIUS_METERS,
+            $queryBuilder->quoteIdentifier('radius')
         );
 
-        $queryBuilder->select('*', $distance)
+        $sortBy = in_array($filter->getSortBy(), self::ALLOWED_SORT_FIELDS, true)
+            ? $filter->getSortBy()
+            : self::ALLOWED_SORT_FIELDS[0];
+
+        $queryBuilder->select('*')
+            ->addSelectLiteral($distance)
             ->from('tx_chanathale_location')
             ->where(
-                $queryBuilder->expr()->eq('category', (string)$filter->getCategory()->getUid())
+                $queryBuilder->expr()->eq(
+                    'category',
+                    $queryBuilder->createNamedParameter((int)$filter->getCategory()?->getUid(), Connection::PARAM_INT)
+                )
             )
-            ->having('radius < ' . $queryBuilder->createNamedParameter((string)$filter->getRadius()->getRadius()))
-            ->orderBy($filter->getSortBy(), 'ASC');
+            ->having(
+                $queryBuilder->quoteIdentifier('radius') . ' < '
+                . $queryBuilder->createNamedParameter((string)$filter->getRadius()->getRadius())
+            )
+            ->orderBy($sortBy, 'ASC');
 
-        if ($filter->getSubcategories()->count() > 0) {
-            // prepare inSet
-            $subCategoryUids = [];
-            foreach ($filter->getSubcategories() as $subcategory) {
-                $subCategoryUids[] = $subcategory->getUid();
-            }
-
-            $queryBuilder->andWhere(
-                $queryBuilder->expr()->inSet('subcategory', implode($subCategoryUids))
+        // sub_categories is a comma separated list of uids: match locations with at least one of the selected ones
+        $subCategoryConstraints = [];
+        foreach ($filter->getSubcategories() as $subcategory) {
+            $subCategoryConstraints[] = $queryBuilder->expr()->inSet(
+                'sub_categories',
+                $queryBuilder->createNamedParameter((string)$subcategory->getUid())
             );
+        }
+        if ($subCategoryConstraints !== []) {
+            $queryBuilder->andWhere($queryBuilder->expr()->or(...$subCategoryConstraints));
         }
 
         $resultSet = $queryBuilder->executeQuery()->fetchAllAssociative();

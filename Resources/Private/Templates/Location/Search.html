@@ -151,9 +151,9 @@
                 <div class="loc-icon"><i class="bi bi-shop"></i></div>
                 <div class="loc-card-body">
                     <div class="loc-name">{item.title}</div>
-                    <div class="loc-address"><i class="bi bi-geo text-muted me-1"></i>{item.adress}</div>
+                    <div class="loc-address"><i class="bi bi-geo text-muted me-1"></i>{item.address}</div>
                 </div>
-                <div class="loc-dist"><i class="bi bi-arrows-expand-vertical me-1"></i>1,2 km</div>
+                <div class="loc-dist"><i class="bi bi-arrows-expand-vertical me-1"></i><f:format.number decimals="1" decimalSeparator="," thousandsSeparator=".">{item.radius}</f:format.number> km</div>
             </div>
             <div class="loc-tags">
                 <span class="loc-tag">Filiale</span>
