@@ -30,7 +30,7 @@
                                 <label class="form-label" for="{data.CType}-radius-{data.uid}">Umkreis</label>
                                 <f:form.select property="radius" class="form-select" id="{data.CType}-radius-{data.uid}">
                                     <f:for each="{data.chanathale_search_category.radius}" as="radiusOption">
-                                        <f:form.select.option value="{radiusOption.uid}">{radiusOption.title}</f:form.select.option>
+                                        <f:form.select.option value="{radiusOption.uid}" additionalAttributes="{data-km: radiusOption.radius}">{radiusOption.title}</f:form.select.option>
                                     </f:for>
                                 </f:form.select>
                             </div>
