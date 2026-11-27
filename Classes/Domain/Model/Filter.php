@@ -66,6 +66,11 @@ class Filter extends AbstractEntity
      */
     protected int $contentElementUid = 0;
 
+    /**
+     * @var ?Category $category
+     */
+    protected ?Category $category = null;
+
     public function __construct() {
         $this->subcategories = new ObjectStorage();
     }
@@ -132,5 +137,13 @@ class Filter extends AbstractEntity
 
     public function setContentElementUid(int $contentElementUid): void {
         $this->contentElementUid = $contentElementUid;
+    }
+
+    public function getCategory(): ?Category {
+        return $this->category;
+    }
+
+    public function setCategory(?Category $category): void {
+        $this->category = $category;
     }
 }

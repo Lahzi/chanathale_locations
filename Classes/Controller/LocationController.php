@@ -21,7 +21,11 @@ namespace Chanathale\ChanathaleLocations\Controller;
 use Chanathale\ChanathaleLocations\Domain\Model\Category;
 use Chanathale\ChanathaleLocations\Domain\Model\Filter;
 use Chanathale\ChanathaleLocations\Domain\Repository\CategoryRepository;
+use Chanathale\ChanathaleLocations\Domain\Repository\LocationRepository;
+use Chanathale\ChanathaleLocations\Utility\ContentObjectUtility;
+use Doctrine\DBAL\Exception;
 use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Exception\SiteNotFoundException;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
@@ -85,17 +89,36 @@ class LocationController extends ActionController
         ]
     ];
 
-    public function __construct(private CategoryRepository $categoryRepository) {
+    /**
+     * @param CategoryRepository $categoryRepository
+     * @param LocationRepository $locationRepository
+     */
+    public function __construct(
+        private CategoryRepository $categoryRepository,
+        private LocationRepository $locationRepository
+    ) {
     }
 
     /**
      * searchAction
+     * @param Filter|null $filter
      * @return ResponseInterface
+     * @throws SiteNotFoundException
+     * @throws Exception
      */
-    public function searchAction () : ResponseInterface {
-        /** @var ContentObjectRenderer $contentObject */
-        $contentObject = $this->request->getAttribute('currentContentObject');
-        $data = $contentObject->data;
+    public function searchAction (?Filter $filter = null) : ResponseInterface {
+        $resultSet = self::DUMMMY_DATA;
+        $isAjax = false;
+
+        if ($filter instanceof Filter) {
+            $cObj = ContentObjectUtility::getContentObjectByUid($filter->getContentElementUid());
+            $data = $cObj->data;
+            $isAjax = true;
+        } else {
+            /** @var ContentObjectRenderer $contentObject */
+            $contentObject = $this->request->getAttribute('currentContentObject');
+            $data = $contentObject->data;
+        }
 
         $categoryUid = $data['chanathale_search_category'] ?? 0;
         $category = $this->categoryRepository->findByUid($categoryUid);
@@ -103,16 +126,35 @@ class LocationController extends ActionController
             $data['chanathale_search_category'] = $category;
         }
 
-        $filter = new Filter();
-
         $siteFinder = GeneralUtility::makeInstance(SiteFinder::class);
         $site = $siteFinder->getSiteByPageId($data['pid']);
         $apiKey = $site->getConfiguration()['settings']['chanathalelocations']['googleApiKey'] ?? '';
 
+        if ($filter instanceof Filter) {
+            $filter->setCategory($category);
+            $resultSet = $this->locationRepository->findByFilter($filter);
+        } else {
+            $filter = new Filter();
+            $filter->setCategory($category);
+        }
+
         $this->view->assign('data', $data);
-        $this->view->assign('resultSet', base64_encode(json_encode(self::DUMMMY_DATA)));
         $this->view->assign('filter', $filter);
         $this->view->assign('apiKey', $apiKey);
+        $this->view->assign('isAjax', $isAjax);
+
+        if ($isAjax) {
+            $this->view->assign('resultSet', $resultSet);
+
+            $response = [
+                'html' => trim($this->view->render()),
+            ];
+
+            echo base64_encode(json_encode($response));
+            exit();
+        } else {
+            $this->view->assign('resultSet', base64_encode(json_encode($resultSet)));
+        }
 
         return $this->htmlResponse();
     }
