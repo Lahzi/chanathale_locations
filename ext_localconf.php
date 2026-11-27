@@ -24,7 +24,9 @@ call_user_func(function ($extKey) {
         'class' => \Chanathale\ChanathaleLocations\Form\Element\CoordinateFieldElement::class,
     ];
 
-    ExtensionUtility::registerControllerActions(
+    // Content element (CType) "chanathalelocations_pinsearch", registered in Configuration/TCA/Overrides/tt_content.php.
+    // configurePlugin also adds the TypoScript tt_content.chanathalelocations_pinsearch = EXTBASEPLUGIN.
+    ExtensionUtility::configurePlugin(
         'ChanathaleLocations',
         'pinsearch',
         [
@@ -32,6 +34,7 @@ call_user_func(function ($extKey) {
         ],
         [
             \Chanathale\ChanathaleLocations\Controller\LocationController::class => ['search']
-        ]
+        ],
+        ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
     );
 }, 'chanathale_locations');

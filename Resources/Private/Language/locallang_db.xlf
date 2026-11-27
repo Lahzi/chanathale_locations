@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="EXT:chanathale_locations/Resources/Private/Language/locallang_db.xlf" product-name="chanathale_locations">
+        <header/>
+        <body>
+            <!-- Content element / plugin -->
+            <trans-unit id="tt_content.CType.chanathalelocations_pinsearch">
+                <source>Standort-Suche</source>
+            </trans-unit>
+            <trans-unit id="tt_content.CType.chanathalelocations_pinsearch.description">
+                <source>Standortsuche mit Google Map, Umkreis- und Kategoriefilter</source>
+            </trans-unit>
+            <trans-unit id="tt_content.chanathale_search_category">
+                <source>Kategorie</source>
+            </trans-unit>
+
+            <!-- tx_chanathale_location -->
+            <trans-unit id="tx_chanathale_location">
+                <source>Standort</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.title">
+                <source>Title</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.address">
+                <source>Address</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.address.description">
+                <source>Straße, Hausnummer, PLZ, Ort</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.category">
+                <source>Kategorie</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.sub_categories">
+                <source>Unterkategorie:n</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.latitude">
+                <source>Breitengrad</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.latitude.description">
+                <source>Beispiel: 48.2082</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.longitude">
+                <source>Längengrad</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.longitude.description">
+                <source>Beispiel: 16.3738</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.coordinates">
+                <source>Karte</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.coordinates.description">
+                <source>Wählen Sie den Standort auf der Karte aus oder geben Sie die Koordinaten manuell ein.</source>
+            </trans-unit>
+
+            <!-- tx_chanathale_category -->
+            <trans-unit id="tx_chanathale_category">
+                <source>Hauptkategorie</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_category.title">
+                <source>Title</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_category.description">
+                <source>Beschreibung</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_category.description.description">
+                <source>Kurze Beschreibung der Kategorie</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_category.subcategories">
+                <source>Unterkategorien</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_category.radius">
+                <source>Radien</source>
+            </trans-unit>
+
+            <!-- tx_chanathale_subcategory -->
+            <trans-unit id="tx_chanathale_subcategory">
+                <source>Unterkategorie</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_subcategory.title">
+                <source>Title</source>
+            </trans-unit>
+
+            <!-- tx_chanathale_radius -->
+            <trans-unit id="tx_chanathale_radius">
+                <source>Radius</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_radius.title">
+                <source>Title</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_radius.radius">
+                <source>Radius</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_radius.radius.description">
+                <source>Radius in Kilometern (z.B. 5 für 5 km Radius)</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
