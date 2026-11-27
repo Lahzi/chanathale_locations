@@ -48,6 +48,7 @@ class GoogleMapFieldElement extends AbstractFormElement
         $autoSuggestionId = StringUtility::getUniqueId('formengine-googlemap-autosuggestion-');
         $fieldName = $parameterArray['itemFormElName'];
         $apiKey = $site->getConfiguration()['settings']['chanathalelocations']['googleApiKey'] ?? '';
+        $mapId = $site->getConfiguration()['settings']['chanathalelocations']['googleMapId'] ?? '';
 
         $latitude = "";
         $longitude = "";
@@ -63,7 +64,7 @@ class GoogleMapFieldElement extends AbstractFormElement
         $html = [];
         $html[] = '<div class="form-control-wrap">';
         $html[] = '<input type="hidden" id="' . $fieldId . '" name="' . $fieldName . '" value="' . htmlspecialchars($itemValue) . '" />';
-        $html[] = '<typo3-google-maps-container data-latitude="'.$latitude.'" data-longitude="'.$longitude.'" data-api-key="'.$apiKey.'" id="map-' . $fieldId . '" style="height: 600px; display: block">';
+        $html[] = '<typo3-google-maps-container data-latitude="'.$latitude.'" data-longitude="'.$longitude.'" data-api-key="'.htmlspecialchars($apiKey).'" data-map-id="'.htmlspecialchars($mapId).'" id="map-' . $fieldId . '" style="height: 600px; display: block">';
         $html[] = '<div class="auto-suggestion-wrapper"><label for="'.$autoSuggestionId.'">Adressensuche</label><input id="'.$autoSuggestionId.'" type="text" data-selector="suggestionField" class="form-control gmp-place-autocomplete" /></div>';
         $html[] = '<typo3-google-maps class="map-placeholder" style="height: 100%">Loading map...</typo3-google-maps>';
         $html[] = '</typo3-google-maps-container>';

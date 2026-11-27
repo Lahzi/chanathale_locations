@@ -129,6 +129,7 @@ class LocationController extends ActionController
         $siteFinder = GeneralUtility::makeInstance(SiteFinder::class);
         $site = $siteFinder->getSiteByPageId($data['pid']);
         $apiKey = $site->getConfiguration()['settings']['chanathalelocations']['googleApiKey'] ?? '';
+        $mapId = $site->getConfiguration()['settings']['chanathalelocations']['googleMapId'] ?? '';
 
         if ($filter instanceof Filter) {
             $filter->setCategory($category);
@@ -141,6 +142,7 @@ class LocationController extends ActionController
         $this->view->assign('data', $data);
         $this->view->assign('filter', $filter);
         $this->view->assign('apiKey', $apiKey);
+        $this->view->assign('mapId', $mapId);
         $this->view->assign('isAjax', $isAjax);
 
         if ($isAjax) {

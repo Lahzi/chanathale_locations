@@ -15,6 +15,8 @@ return Map::fromEntries([
             Directive::ConnectSrc,
             new UriValue('https://maps.googleapis.com'),
             new UriValue('https://maps.gstatic.com'),
+            // Places API (New), used by the PlaceAutocompleteElement of the address search
+            new UriValue('https://places.googleapis.com'),
         ),
         new Mutation(
             MutationMode::Extend,

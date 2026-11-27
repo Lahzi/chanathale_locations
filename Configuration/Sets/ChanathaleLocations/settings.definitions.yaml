@@ -6,3 +6,7 @@ settings:
     default: ''
     type: string
     category: chanathalelocations
+  chanathalelocations.googleMapId:
+    default: ''
+    type: string
+    category: chanathalelocations

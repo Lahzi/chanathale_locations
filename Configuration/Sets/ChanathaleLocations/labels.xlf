@@ -12,6 +12,9 @@
       <trans-unit id="settings.chanathalelocations.googleApiKey">
         <source>Google Map JavaScript API-Key</source>
       </trans-unit>
+      <trans-unit id="settings.chanathalelocations.googleMapId">
+        <source>Google Map ID (required for Advanced Markers, falls back to DEMO_MAP_ID)</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
