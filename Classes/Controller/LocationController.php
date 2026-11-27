@@ -26,6 +26,7 @@ use Chanathale\ChanathaleLocations\Utility\ContentObjectUtility;
 use Doctrine\DBAL\Exception;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Exception\SiteNotFoundException;
+use TYPO3\CMS\Core\Http\PropagateResponseException;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
@@ -36,59 +37,6 @@ use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
  */
 class LocationController extends ActionController
 {
-    const DUMMMY_DATA = [
-        [
-            "name" => "Cologne Cathedral",
-            "lat" => 50.941278,
-            "lng" => 6.958281
-        ],
-        [
-            "name" => "Hohenzollern Bridge",
-            "lat" => 50.942222,
-            "lng" => 6.967222
-        ],
-        [
-            "name" => "Rheinpark Cologne",
-            "lat" => 50.949722,
-            "lng" => 6.979444
-        ],
-        [
-            "name" => "KoelnTriangle",
-            "lat" => 50.941389,
-            "lng" => 6.971944
-        ],
-        [
-            "name" => "Chocolate Museum Cologne",
-            "lat" => 50.930556,
-            "lng" => 6.962222
-        ],
-        [
-            "name" => "Lanxess Arena",
-            "lat" => 50.938056,
-            "lng" => 6.982222
-        ],
-        [
-            "name" => "Flora Botanical Garden",
-            "lat" => 50.963333,
-            "lng" => 6.971111
-        ],
-        [
-            "name" => "MediaPark Cologne",
-            "lat" => 50.948611,
-            "lng" => 6.944444
-        ],
-        [
-            "name" => "Aachener Weiher",
-            "lat" => 50.933333,
-            "lng" => 6.929444
-        ],
-        [
-            "name" => "Rheinauhafen",
-            "lat" => 50.923611,
-            "lng" => 6.965833
-        ]
-    ];
-
     /**
      * @param CategoryRepository $categoryRepository
      * @param LocationRepository $locationRepository
@@ -107,13 +55,11 @@ class LocationController extends ActionController
      * @throws Exception
      */
     public function searchAction (?Filter $filter = null) : ResponseInterface {
-        $resultSet = self::DUMMMY_DATA;
-        $isAjax = false;
+        $isAjax = $filter instanceof Filter;
 
-        if ($filter instanceof Filter) {
+        if ($isAjax) {
             $cObj = ContentObjectUtility::getContentObjectByUid($filter->getContentElementUid());
             $data = $cObj->data;
-            $isAjax = true;
         } else {
             /** @var ContentObjectRenderer $contentObject */
             $contentObject = $this->request->getAttribute('currentContentObject');
@@ -131,13 +77,10 @@ class LocationController extends ActionController
         $apiKey = $site->getConfiguration()['settings']['chanathalelocations']['googleApiKey'] ?? '';
         $mapId = $site->getConfiguration()['settings']['chanathalelocations']['googleMapId'] ?? '';
 
-        if ($filter instanceof Filter) {
-            $filter->setCategory($category);
-            $resultSet = $this->locationRepository->findByFilter($filter);
-        } else {
+        if (!$isAjax) {
             $filter = new Filter();
-            $filter->setCategory($category);
         }
+        $filter->setCategory($category);
 
         $this->view->assign('data', $data);
         $this->view->assign('filter', $filter);
@@ -146,16 +89,25 @@ class LocationController extends ActionController
         $this->view->assign('isAjax', $isAjax);
 
         if ($isAjax) {
+            $resultSet = $this->locationRepository->findByFilter($filter);
             $this->view->assign('resultSet', $resultSet);
 
-            $response = [
-                'html' => trim($this->view->render()),
-            ];
+            $locations = array_map(static fn (array $row): array => [
+                'uid' => (int)$row['uid'],
+                'title' => (string)$row['title'],
+                'address' => (string)($row['address'] ?? ''),
+                'lat' => (float)$row['latitude'],
+                'lng' => (float)$row['longitude'],
+                'distance' => round((float)$row['radius'], 2),
+            ], $resultSet);
 
-            echo base64_encode(json_encode($response));
-            exit();
-        } else {
-            $this->view->assign('resultSet', base64_encode(json_encode($resultSet)));
+            // Stop the page rendering and send only the JSON for the AJAX search (instead of echo + exit)
+            throw new PropagateResponseException($this->jsonResponse((string)json_encode([
+                'html' => trim((string)$this->view->render()),
+                'count' => count($locations),
+                'radius' => $filter->getRadius()->getRadius(),
+                'locations' => $locations,
+            ])));
         }
 
         return $this->htmlResponse();

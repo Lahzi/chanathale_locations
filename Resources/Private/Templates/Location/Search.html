@@ -13,7 +13,7 @@
             action="search"
             pluginName="pinsearch"
             extensionName="ChanathaleLocations"
-            additionalAttributes="{data-location-search: '1', data-api-key: apiKey, data-map-id: mapId, data-result-set: resultSet}"
+            additionalAttributes="{data-location-search: '1', data-api-key: apiKey, data-map-id: mapId}"
     >
         <div class="grid">
             <div class="g-col-12">
@@ -56,7 +56,7 @@
             <div class="g-col-12 g-col-lg-4">
                 <div class="results-list">
                     <div class="d-flex justify-content-between align-items-center py-3 ps-3">
-                        <div><span data-selector="result-count-label">9 Standorte gefunden</span></div>
+                        <div><span data-selector="result-count-label" aria-live="polite"></span></div>
                         <div>
                             <div class="form-group">
                                 <f:form.select property="sortBy" additionalAttributes="{aria-label: 'Sortierung nach: '}" class="form-select w-auto"  id="{data.CType}-sort-{data.uid}">
@@ -67,69 +67,7 @@
                         </div>
                     </div>
                     <div data-selector="result-list" class="location-container ps-3 pe-3 pe-lg-0">
-                        <div class="loc-card my-3" id="card-1" onclick="selectLocation(1)">
-                            <div class="loc-card-top">
-                                <div class="loc-icon"><i class="bi bi-shop"></i></div>
-                                <div class="loc-card-body">
-                                    <div class="loc-name">Filiale Mitte</div>
-                                    <div class="loc-address"><i class="bi bi-geo text-muted me-1"></i>Karl-Marx-Allee 12, 10178 Berlin</div>
-                                </div>
-                                <div class="loc-dist"><i class="bi bi-arrows-expand-vertical me-1"></i>1.2 km</div>
-                            </div>
-                            <div class="loc-tags">
-                                <span class="loc-tag">Filiale</span>
-                                <span class="loc-tag"><i class="bi bi-star-fill text-warning me-1" style="font-size:.7rem"></i>4.8</span>
-                                <span class="loc-tag"><i class="bi bi-telephone me-1"></i>030 111 222</span>
-                                <span class="loc-tag"><i class="bi bi-calendar-week me-1"></i>Sa–So</span>
-                            </div>
-                            <div class="loc-meta">
-                                <span class="open-badge open">● Geöffnet</span>
-                                <span><i class="bi bi-info-circle"></i> Details</span>
-                                <span><i class="bi bi-arrow-right-short"></i> Route</span>
-                            </div>
-                        </div>
-                        <div class="loc-card my-3" id="card-2" onclick="selectLocation(2)">
-                            <div class="loc-card-top">
-                                <div class="loc-icon"><i class="bi bi-shop"></i></div>
-                                <div class="loc-card-body">
-                                    <div class="loc-name">Filiale Mitte</div>
-                                    <div class="loc-address"><i class="bi bi-geo text-muted me-1"></i>Karl-Marx-Allee 12, 10178 Berlin</div>
-                                </div>
-                                <div class="loc-dist"><i class="bi bi-arrows-expand-vertical me-1"></i>1.2 km</div>
-                            </div>
-                            <div class="loc-tags">
-                                <span class="loc-tag">Filiale</span>
-                                <span class="loc-tag"><i class="bi bi-star-fill text-warning me-1" style="font-size:.7rem"></i>4.8</span>
-                                <span class="loc-tag"><i class="bi bi-telephone me-1"></i>030 111 222</span>
-                                <span class="loc-tag"><i class="bi bi-calendar-week me-1"></i>Sa–So</span>
-                            </div>
-                            <div class="loc-meta">
-                                <span class="open-badge open">● Geöffnet</span>
-                                <span><i class="bi bi-info-circle"></i> Details</span>
-                                <span><i class="bi bi-arrow-right-short"></i> Route</span>
-                            </div>
-                        </div>
-                        <div class="loc-card my-3" id="card-3" onclick="selectLocation(3)">
-                            <div class="loc-card-top">
-                                <div class="loc-icon"><i class="bi bi-shop"></i></div>
-                                <div class="loc-card-body">
-                                    <div class="loc-name">Filiale Mitte</div>
-                                    <div class="loc-address"><i class="bi bi-geo text-muted me-1"></i>Karl-Marx-Allee 12, 10178 Berlin</div>
-                                </div>
-                                <div class="loc-dist"><i class="bi bi-arrows-expand-vertical me-1"></i>1.2 km</div>
-                            </div>
-                            <div class="loc-tags">
-                                <span class="loc-tag">Filiale</span>
-                                <span class="loc-tag"><i class="bi bi-star-fill text-warning me-1" style="font-size:.7rem"></i>4.8</span>
-                                <span class="loc-tag"><i class="bi bi-telephone me-1"></i>030 111 222</span>
-                                <span class="loc-tag"><i class="bi bi-calendar-week me-1"></i>Sa–So</span>
-                            </div>
-                            <div class="loc-meta">
-                                <span class="open-badge open">● Geöffnet</span>
-                                <span><i class="bi bi-info-circle"></i> Details</span>
-                                <span><i class="bi bi-arrow-right-short"></i> Route</span>
-                            </div>
-                        </div>
+                        <p class="empty-state" data-selector="result-hint">Bitte geben Sie eine Adresse ein oder geben Sie Ihren Standort im Browser frei.</p>
                     </div>
                 </div>
             </div>
@@ -145,28 +83,36 @@
 </f:if>
 
 <f:if condition="{isAjax}">
-    <f:for as="item" each="{resultSet}" iteration="iterator">
-        <div class="loc-card my-3" id="card-{item.uid}" onclick="selectLocation({item.uid})">
-            <div class="loc-card-top">
-                <div class="loc-icon"><i class="bi bi-shop"></i></div>
-                <div class="loc-card-body">
-                    <div class="loc-name">{item.title}</div>
-                    <div class="loc-address"><i class="bi bi-geo text-muted me-1"></i>{item.address}</div>
+    <f:if condition="{resultSet}">
+        <f:then>
+            <f:for as="item" each="{resultSet}" iteration="iterator">
+                <div class="loc-card my-3" id="card-{data.uid}-{item.uid}" role="button" tabindex="0"
+                     data-location-uid="{item.uid}" data-lat="{item.latitude}" data-lng="{item.longitude}">
+                    <div class="loc-card-top">
+                        <div class="loc-icon">{iterator.cycle}</div>
+                        <div class="loc-card-body">
+                            <div class="loc-name">{item.title}</div>
+                            <div class="loc-address"><i class="bi bi-geo text-muted me-1"></i>{item.address}</div>
+                        </div>
+                        <div class="loc-dist"><i class="bi bi-arrows-expand-vertical me-1"></i><f:format.number decimals="1" decimalSeparator="," thousandsSeparator=".">{item.radius}</f:format.number> km</div>
+                    </div>
+                    <div class="loc-tags">
+                        <span class="loc-tag">Filiale</span>
+                        <span class="loc-tag"><i class="bi bi-star-fill text-warning me-1" style="font-size:.7rem"></i>4.8</span>
+                        <span class="loc-tag"><i class="bi bi-telephone me-1"></i>030 111 222</span>
+                        <span class="loc-tag"><i class="bi bi-calendar-week me-1"></i>Sa–So</span>
+                    </div>
+                    <div class="loc-meta">
+                        <span class="open-badge open">● Geöffnet</span>
+                        <span><i class="bi bi-info-circle"></i> Details</span>
+                        <span><i class="bi bi-arrow-right-short"></i> Route</span>
+                    </div>
                 </div>
-                <div class="loc-dist"><i class="bi bi-arrows-expand-vertical me-1"></i><f:format.number decimals="1" decimalSeparator="," thousandsSeparator=".">{item.radius}</f:format.number> km</div>
-            </div>
-            <div class="loc-tags">
-                <span class="loc-tag">Filiale</span>
-                <span class="loc-tag"><i class="bi bi-star-fill text-warning me-1" style="font-size:.7rem"></i>4.8</span>
-                <span class="loc-tag"><i class="bi bi-telephone me-1"></i>030 111 222</span>
-                <span class="loc-tag"><i class="bi bi-calendar-week me-1"></i>Sa–So</span>
-            </div>
-            <div class="loc-meta">
-                <span class="open-badge open">● Geöffnet</span>
-                <span><i class="bi bi-info-circle"></i> Details</span>
-                <span><i class="bi bi-arrow-right-short"></i> Route</span>
-            </div>
-        </div>
-    </f:for>
+            </f:for>
+        </f:then>
+        <f:else>
+            <p class="empty-state">Im gewählten Umkreis wurden keine Standorte gefunden.</p>
+        </f:else>
+    </f:if>
 </f:if>
 </html>
