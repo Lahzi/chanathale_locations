@@ -6,8 +6,3 @@ services:
 
   Chanathale\ChanathaleLocations\:
     resource: '../Classes/*'
-
-  Chanathale\ChanathaleLocations\EventListener\GoogleMapsPointColumnListener:
-    tags:
-      - name: event.listener
-        identifier: 'chanathale-locations/google-maps-point-column'
