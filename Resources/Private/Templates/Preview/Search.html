@@ -2,7 +2,12 @@
 <f:comment>
     Page module preview of the location search (Configuration/page.tsconfig).
     {record} is the tt_content record, relations (category, radii, sub categories) are resolved.
+
+    1. the configuration of the element
+    2. a static sketch of the frontend (Templates/Location/Search.html): no functions, the map is an image.
+       Styles: Resources/Public/Css/backend-preview.css (Build/chanathale_locations/Sources/Styles/Scss/backend-preview.scss)
 </f:comment>
+<f:be.pageRenderer includeCssFiles="{0: 'EXT:chanathale_locations/Resources/Public/Css/backend-preview.css'}"/>
 <f:variable name="lll" value="LLL:EXT:chanathale_locations/Resources/Private/Language/locallang_db.xlf:"/>
 <f:variable name="category" value="{record.chanathale_search_category}"/>
 <f:if condition="{category}">
@@ -28,4 +33,52 @@
         <span class="badge badge-warning"><f:translate key="{lll}preview.noCategory"/></span>
     </f:else>
 </f:if>
+
+<figure class="chanathale-location-preview" aria-hidden="true" inert>
+    <figcaption class="chanathale-location-preview__caption"><f:translate key="{lll}preview.frontend"/></figcaption>
+
+    <div class="chanathale-location-preview__frame">
+        <div class="chanathale-location-preview__search">
+            <div class="chanathale-location-preview__field chanathale-location-preview__field--address">
+                <span class="chanathale-location-preview__label"><f:translate key="{lll}preview.mock.address"/></span>
+                <span class="chanathale-location-preview__input"></span>
+            </div>
+            <div class="chanathale-location-preview__field">
+                <span class="chanathale-location-preview__label"><f:translate key="{lll}preview.mock.radius"/></span>
+                <span class="chanathale-location-preview__input chanathale-location-preview__input--select">
+                    <f:for each="{category.radius}" as="radius" iteration="iterator"><f:if condition="{iterator.isFirst}">{radius.title}</f:if></f:for>
+                </span>
+            </div>
+            <div class="chanathale-location-preview__field">
+                <span class="chanathale-location-preview__label"><f:translate key="{lll}preview.mock.subcategories"/></span>
+                <span class="chanathale-location-preview__input chanathale-location-preview__input--select">
+                    <f:for each="{category.subcategories}" as="subcategory" iteration="iterator"><f:if condition="{iterator.index} < 3">{subcategory.title}<f:if condition="!{iterator.isLast} && {iterator.index} < 2">, </f:if></f:if></f:for><f:if condition="{category.subcategories -> f:count()} > 3"> …</f:if>
+                </span>
+            </div>
+            <span class="chanathale-location-preview__button"><f:translate key="{lll}preview.mock.search"/></span>
+        </div>
+
+        <div class="chanathale-location-preview__body">
+            <div class="chanathale-location-preview__results">
+                <div class="chanathale-location-preview__results-head">
+                    <span class="chanathale-location-preview__bar chanathale-location-preview__bar--short"></span>
+                    <span class="chanathale-location-preview__sort"><f:translate key="{lll}preview.mock.sort"/></span>
+                </div>
+                <f:for each="{0: '0,8', 1: '1,9', 2: '3,4'}" as="distance" iteration="iterator">
+                    <div class="chanathale-location-preview__card">
+                        <span class="chanathale-location-preview__number">{iterator.cycle}</span>
+                        <span class="chanathale-location-preview__lines">
+                            <span class="chanathale-location-preview__bar chanathale-location-preview__bar--title"></span>
+                            <span class="chanathale-location-preview__bar"></span>
+                        </span>
+                        <span class="chanathale-location-preview__distance">{distance} km</span>
+                    </div>
+                </f:for>
+            </div>
+            <div class="chanathale-location-preview__map">
+                <img src="{f:uri.resource(path: 'EXT:chanathale_locations/Resources/Public/Images/preview-map.svg')}" alt="" width="640" height="400" loading="lazy">
+            </div>
+        </div>
+    </div>
+</figure>
 </html>

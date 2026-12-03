@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+    <!-- Static placeholder of the Google Map for the page module preview (Templates/Preview/Search.html) -->
+    <rect width="640" height="400" fill="#eef0ec"/>
+
+    <!-- blocks -->
+    <g fill="#e3e6e1">
+        <rect x="18" y="18" width="150" height="92" rx="6"/>
+        <rect x="200" y="18" width="120" height="92" rx="6"/>
+        <rect x="352" y="18" width="110" height="60" rx="6"/>
+        <rect x="18" y="142" width="96" height="110" rx="6"/>
+        <rect x="200" y="142" width="120" height="70" rx="6"/>
+        <rect x="352" y="110" width="110" height="102" rx="6"/>
+        <rect x="494" y="160" width="128" height="92" rx="6"/>
+        <rect x="18" y="284" width="150" height="98" rx="6"/>
+        <rect x="352" y="244" width="110" height="138" rx="6"/>
+        <rect x="494" y="284" width="128" height="98" rx="6"/>
+    </g>
+
+    <!-- parks -->
+    <g fill="#cfe8d2">
+        <rect x="200" y="244" width="120" height="138" rx="10"/>
+        <rect x="494" y="18" width="128" height="110" rx="10"/>
+        <circle cx="260" cy="313" r="26" fill="#bfe0c3"/>
+    </g>
+
+    <!-- river -->
+    <path d="M-10 236 C 60 210, 110 260, 170 236 S 300 170, 360 98 S 470 60, 650 92" fill="none" stroke="#b6d8ef" stroke-width="18" stroke-linecap="round"/>
+
+    <!-- roads -->
+    <g fill="none" stroke-linecap="round">
+        <g stroke="#d6d9d4" stroke-width="16">
+            <path d="M0 126 H640"/>
+            <path d="M0 268 H640"/>
+            <path d="M184 0 V400"/>
+            <path d="M478 0 V400"/>
+        </g>
+        <g stroke="#ffffff" stroke-width="12">
+            <path d="M0 126 H640"/>
+            <path d="M0 268 H640"/>
+            <path d="M184 0 V400"/>
+            <path d="M478 0 V400"/>
+        </g>
+        <g stroke="#ffffff" stroke-width="6">
+            <path d="M336 0 V400"/>
+            <path d="M130 126 V268"/>
+            <path d="M478 228 H640"/>
+            <path d="M0 50 L184 126"/>
+        </g>
+        <!-- main road -->
+        <path d="M0 340 C 160 330, 260 210, 400 196 S 560 160, 640 150" stroke="#f6d98b" stroke-width="12"/>
+        <path d="M0 340 C 160 330, 260 210, 400 196 S 560 160, 640 150" stroke="#fbe7ad" stroke-width="7"/>
+    </g>
+
+    <!-- search radius around the user position -->
+    <circle cx="300" cy="200" r="120" fill="#0a5c44" fill-opacity=".06" stroke="#0a5c44" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 6"/>
+    <circle cx="300" cy="200" r="9" fill="#2563eb" stroke="#ffffff" stroke-width="4"/>
+
+    <!-- result pins -->
+    <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">
+        <g transform="translate(240 150)">
+            <path d="M0 0 C -14 -16 -18 -22 -18 -32 A 18 18 0 1 1 18 -32 C 18 -22 14 -16 0 0 Z" fill="#0a5c44" stroke="#ffffff" stroke-width="2.5"/>
+            <text y="-27">1</text>
+        </g>
+        <g transform="translate(372 238)">
+            <path d="M0 0 C -14 -16 -18 -22 -18 -32 A 18 18 0 1 1 18 -32 C 18 -22 14 -16 0 0 Z" fill="#0a5c44" stroke="#ffffff" stroke-width="2.5"/>
+            <text y="-27">2</text>
+        </g>
+        <g transform="translate(262 300)">
+            <path d="M0 0 C -14 -16 -18 -22 -18 -32 A 18 18 0 1 1 18 -32 C 18 -22 14 -16 0 0 Z" fill="#0a5c44" stroke="#ffffff" stroke-width="2.5"/>
+            <text y="-27">3</text>
+        </g>
+        <g transform="translate(548 120)" opacity=".55">
+            <path d="M0 0 C -12 -14 -15 -19 -15 -27 A 15 15 0 1 1 15 -27 C 15 -19 12 -14 0 0 Z" fill="#6b7280" stroke="#ffffff" stroke-width="2"/>
+        </g>
+        <g transform="translate(90 220)" opacity=".55">
+            <path d="M0 0 C -12 -14 -15 -19 -15 -27 A 15 15 0 1 1 15 -27 C 15 -19 12 -14 0 0 Z" fill="#6b7280" stroke="#ffffff" stroke-width="2"/>
+        </g>
+    </g>
+</svg>

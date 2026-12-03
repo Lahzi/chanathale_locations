@@ -26,6 +26,25 @@
                 <source>Keine Kategorie gewählt – die Suche zeigt keine Filter an.</source>
             </trans-unit>
 
+            <trans-unit id="preview.frontend">
+                <source>Vorschau Frontend (vereinfacht, ohne Funktion)</source>
+            </trans-unit>
+            <trans-unit id="preview.mock.address">
+                <source>Adresse, Stadt oder PLZ</source>
+            </trans-unit>
+            <trans-unit id="preview.mock.radius">
+                <source>Umkreis</source>
+            </trans-unit>
+            <trans-unit id="preview.mock.subcategories">
+                <source>Kategorien</source>
+            </trans-unit>
+            <trans-unit id="preview.mock.search">
+                <source>Suchen</source>
+            </trans-unit>
+            <trans-unit id="preview.mock.sort">
+                <source>Entfernung</source>
+            </trans-unit>
+
             <!-- tx_chanathale_location -->
             <trans-unit id="tx_chanathale_location">
                 <source>Standort</source>
