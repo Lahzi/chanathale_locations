@@ -1,7 +1,15 @@
 <html data-namespace-typo3-fluid="true" lang="en"
       xmlns="http://www.w3.org/1999/xhtml"
       xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
-<f:asset.css identifier="pin-search" href="EXT:chanathale_locations/Resources/Public/Css/pin-search.css"/>
+<f:comment>
+    Location search. Hooks of location-search.js (it needs no CSS): form[data-location-search], data-selector="…",
+    data-view-panel="list|map" (hidden below data-mobile-media-query unless active), data-location-uid on the tiles,
+    <template data-selector="skeleton-template|message-template"> for the loading state and messages.
+    CSS: site setting chanathalelocations.includeCss (false = the site package brings its own stylesheet).
+</f:comment>
+<f:if condition="{includeCss}">
+    <f:asset.css identifier="pin-search" href="EXT:chanathale_locations/Resources/Public/Css/pin-search.css"/>
+</f:if>
 <f:asset.script identifier="location-search" src="EXT:chanathale_locations/Resources/Public/JavaScript/location-search.js"/>
 
 <f:if condition="!{isAjax}">
@@ -13,7 +21,7 @@
             action="search"
             pluginName="pinsearch"
             extensionName="ChanathaleLocations"
-            additionalAttributes="{data-location-search: '1', data-api-key: apiKey, data-map-id: mapId, data-icon-sprite: '{f:uri.resource(path: \'EXT:chanathale_locations/Resources/Public/Icons/sprite.svg\')}'}"
+            additionalAttributes="{data-location-search: '1', data-api-key: apiKey, data-map-id: mapId, data-mobile-media-query: '(max-width: 991.98px)', data-icon-class: 'bi me-1', data-icon-sprite: '{f:uri.resource(path: \'EXT:chanathale_locations/Resources/Public/Icons/sprite.svg\')}'}"
     >
         <div class="grid">
             <div class="g-col-12 search-filter">
@@ -53,7 +61,7 @@
                     </div>
                 </div>
             </div>
-            <div class="g-col-12 d-lg-none px-3 view-toggle-bar">
+            <div class="g-col-12 d-lg-none px-3 view-toggle-bar" data-selector="view-toggle">
                 <div class="btn-group w-100 view-toggle" role="group" aria-label="Ansicht">
                     <button type="button" class="btn btn-outline-primary active" data-view="list" aria-pressed="true">
                         <f:render partial="Icon" arguments="{name: 'list', class: 'me-1'}"/>Liste
@@ -63,7 +71,7 @@
                     </button>
                 </div>
             </div>
-            <div class="g-col-12 g-col-lg-4 results-column">
+            <div class="g-col-12 g-col-lg-4 results-column" data-view-panel="list">
                 <div class="results-list">
                     <div class="d-flex justify-content-between align-items-center py-3 ps-3">
                         <div><span data-selector="result-count-label" aria-live="polite"></span></div>
@@ -81,7 +89,7 @@
                     </div>
                 </div>
             </div>
-            <div class="g-col-12 g-col-lg-8 map-column">
+            <div class="g-col-12 g-col-lg-8 map-column" data-view-panel="map">
                 <div class="gmap" data-selector="map" style="height: 600px"></div>
                 <f:comment>Moved into the map controls by location-search.js</f:comment>
                 <div hidden>
@@ -95,6 +103,23 @@
             </div>
         </div>
 
+        <f:comment>Cloned by location-search.js: tiles while searching, messages ([data-message] gets the text)</f:comment>
+        <template data-selector="skeleton-template">
+            <div class="loc-card loc-card--skeleton my-3" aria-hidden="true">
+                <div class="loc-card-top">
+                    <div class="loc-icon skeleton"></div>
+                    <div class="loc-card-body">
+                        <div class="skeleton skeleton-line skeleton-line--title"></div>
+                        <div class="skeleton skeleton-line"></div>
+                    </div>
+                </div>
+                <div class="skeleton skeleton-line skeleton-line--short mt-3"></div>
+            </div>
+        </template>
+        <template data-selector="message-template">
+            <p class="empty-state" data-message></p>
+        </template>
+
         <f:form.hidden property="contentElementUid" value="{data.uid}" />
         <f:form.hidden property="latitude" additionalAttributes="{data-selector: 'latitudeField'}" />
         <f:form.hidden property="longitude" additionalAttributes="{data-selector: 'longitudeField'}" />
@@ -105,30 +130,7 @@
     <f:if condition="{resultSet}">
         <f:then>
             <f:for as="item" each="{resultSet}" iteration="iterator">
-                <div class="loc-card my-3" id="card-{data.uid}-{item.uid}" role="button" tabindex="0"
-                     data-location-uid="{item.uid}" data-lat="{item.latitude}" data-lng="{item.longitude}">
-                    <div class="loc-card-top">
-                        <div class="loc-icon">{iterator.cycle}</div>
-                        <div class="loc-card-body">
-                            <div class="loc-name">{item.title}</div>
-                            <div class="loc-address"><f:render partial="Icon" arguments="{name: 'geo', class: 'text-muted me-1'}"/>{item.address}</div>
-                        </div>
-                        <div class="loc-dist"><f:render partial="Icon" arguments="{name: 'distance', class: 'me-1'}"/><f:format.number decimals="1" decimalSeparator="," thousandsSeparator=".">{item.radius}</f:format.number> km</div>
-                    </div>
-                    <div class="loc-tags">
-                        <span class="loc-tag">Filiale</span>
-                        <span class="loc-tag"><f:render partial="Icon" arguments="{name: 'star', class: 'text-warning me-1'}"/>4.8</span>
-                        <span class="loc-tag"><f:render partial="Icon" arguments="{name: 'phone', class: 'me-1'}"/>030 111 222</span>
-                        <span class="loc-tag"><f:render partial="Icon" arguments="{name: 'calendar', class: 'me-1'}"/>Sa–So</span>
-                    </div>
-                    <div class="loc-meta">
-                        <span class="open-badge open">● Geöffnet</span>
-                        <span><f:render partial="Icon" arguments="{name: 'info', class: 'me-1'}"/>Details</span>
-                        <a class="loc-route" href="https://www.google.com/maps/dir/?api=1&destination={item.latitude},{item.longitude}" target="_blank" rel="noopener" title="Route zu {item.title} planen">
-                            <f:render partial="Icon" arguments="{name: 'route', class: 'me-1'}"/>Route
-                        </a>
-                    </div>
-                </div>
+                <f:render partial="Location/Card" arguments="{item: item, data: data, number: iterator.cycle}"/>
             </f:for>
         </f:then>
         <f:else>

@@ -64,6 +64,120 @@
                 <source>Wählen Sie den Standort auf der Karte aus oder geben Sie die Koordinaten manuell ein.</source>
             </trans-unit>
 
+            <trans-unit id="tx_chanathale_location.tabs.properties">
+                <source>Eigenschaften</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.properties">
+                <source>Eigenschaften</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.properties.description">
+                <source>Beliebige Angaben zum Standort mit Icon und Text, z. B. Telefon, Öffnungszeiten oder Leistungen. Sie erscheinen in dieser Reihenfolge im Suchergebnis.</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location.properties.new">
+                <source>Eigenschaft hinzufügen</source>
+            </trans-unit>
+
+            <!-- tx_chanathale_location_property (IRRE of tx_chanathale_location.properties) -->
+            <trans-unit id="tx_chanathale_location_property">
+                <source>Standort-Eigenschaft</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon">
+                <source>Icon</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.none">
+                <source>– kein Icon –</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.text">
+                <source>Text</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.text.description">
+                <source>z. B. "030 111 222", "Mo–Fr 9–18 Uhr" oder "Barrierefreier Zugang"</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.link">
+                <source>Link (optional)</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.link.description">
+                <source>Macht den Text klickbar, z. B. Telefonnummer, E-Mail-Adresse oder Seite</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.phone">
+                <source>Telefon</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.email">
+                <source>E-Mail</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.website">
+                <source>Website</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.clock">
+                <source>Uhr / Öffnungszeiten</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.calendar">
+                <source>Kalender / Tage</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.info">
+                <source>Information</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.check">
+                <source>Häkchen / Leistung</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.star">
+                <source>Stern / Bewertung</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.award">
+                <source>Auszeichnung</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.tag">
+                <source>Etikett</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.shop">
+                <source>Geschäft</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.building">
+                <source>Gebäude</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.home">
+                <source>Haus</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.business">
+                <source>Aktentasche / Geschäftlich</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.person">
+                <source>Ansprechperson</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.people">
+                <source>Personen / Team</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.language">
+                <source>Sprachen</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.accessible">
+                <source>Barrierefrei</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.parking">
+                <source>Parken</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.ev-charging">
+                <source>Ladestation</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.bicycle">
+                <source>Fahrrad</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.train">
+                <source>ÖPNV / Bahn</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.delivery">
+                <source>Lieferung</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.wifi">
+                <source>WLAN</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.payment">
+                <source>Kartenzahlung</source>
+            </trans-unit>
+            <trans-unit id="tx_chanathale_location_property.icon.cafe">
+                <source>Café / Getränke</source>
+            </trans-unit>
+
             <!-- tx_chanathale_category -->
             <trans-unit id="tx_chanathale_category">
                 <source>Hauptkategorie</source>

@@ -33,6 +33,7 @@ return [
     'types' => [
         '1' => [
             'showitem' => '--div--;core.form.tabs:general,title,address,category,sub_categories,latitude,longitude,coordinates,'
+                . '--div--;' . $lll . 'tx_chanathale_location.tabs.properties,properties,'
                 . '--div--;core.form.tabs:language,--palette--;;language,'
                 . '--div--;core.form.tabs:access,--palette--;;hidden,--palette--;;access',
         ],
@@ -119,6 +120,29 @@ return [
                 'type' => 'input',
                 'renderType' => 'googleMap',
                 'eval' => 'trim',
+            ],
+        ],
+        // Generic properties of the location (icon + text, optional link), e.g. phone, opening hours, services
+        'properties' => [
+            'exclude' => true,
+            'label' => $lll . 'tx_chanathale_location.properties',
+            'description' => $lll . 'tx_chanathale_location.properties.description',
+            'config' => [
+                'type' => 'inline',
+                'foreign_table' => 'tx_chanathale_location_property',
+                'foreign_field' => 'location',
+                'foreign_sortby' => 'sorting',
+                'appearance' => [
+                    'collapseAll' => true,
+                    'expandSingle' => true,
+                    'useSortable' => true,
+                    'showPossibleLocalizationRecords' => true,
+                    'levelLinksPosition' => 'bottom',
+                    'newRecordLinkTitle' => $lll . 'tx_chanathale_location.properties.new',
+                ],
+                'behaviour' => [
+                    'enableCascadingDelete' => true,
+                ],
             ],
         ],
         'hidden' => [

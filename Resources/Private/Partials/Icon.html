@@ -2,6 +2,7 @@
 <f:comment>
     Bootstrap icon from Resources/Public/Icons/sprite.svg (build: npm run icons in Build/chanathale_locations)
     Arguments: name (symbol id), class (optional)
+    width / height / fill as attributes, so the icon keeps text size without any CSS
 </f:comment>
-<svg class="bi{f:if(condition: class, then: ' {class}')}" aria-hidden="true" focusable="false"><use href="{f:uri.resource(path: 'EXT:chanathale_locations/Resources/Public/Icons/sprite.svg')}#{name}"/></svg>
+<svg class="bi{f:if(condition: class, then: ' {class}')}" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><use href="{f:uri.resource(path: 'EXT:chanathale_locations/Resources/Public/Icons/sprite.svg')}#{name}"/></svg>
 </html>

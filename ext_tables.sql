@@ -15,3 +15,9 @@ CREATE TABLE tx_chanathale_subcategory (
 
 CREATE TABLE tx_chanathale_radius (
 );
+
+CREATE TABLE tx_chanathale_location_property (
+	location int(11) unsigned DEFAULT '0' NOT NULL,
+
+	KEY location (location, deleted, hidden)
+);

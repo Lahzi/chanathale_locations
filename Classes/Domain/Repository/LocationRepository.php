@@ -108,4 +108,46 @@ class LocationRepository extends Repository
 
         return [];
     }
+
+    /**
+     * Properties (IRRE tx_chanathale_location_property) of the given locations, sorted like in the backend
+     *
+     * @param list<int> $locationUids
+     * @return array<int, list<array<string, mixed>>> rows (uid, icon, text, link) by location uid
+     * @throws Exception
+     */
+    public function findPropertiesByLocationUids(array $locationUids): array
+    {
+        $locationUids = array_values(array_filter(array_map('intval', $locationUids)));
+        if ($locationUids === []) {
+            return [];
+        }
+
+        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
+            ->getQueryBuilderForTable('tx_chanathale_location_property');
+        $queryBuilder->setRestrictions(GeneralUtility::makeInstance(FrontendRestrictionContainer::class));
+
+        $rows = $queryBuilder->select('uid', 'location', 'icon', 'text', 'link')
+            ->from('tx_chanathale_location_property')
+            ->where(
+                $queryBuilder->expr()->in(
+                    'location',
+                    $queryBuilder->createNamedParameter($locationUids, Connection::PARAM_INT_ARRAY)
+                )
+            )
+            ->orderBy('location')
+            ->addOrderBy('sorting')
+            ->executeQuery()
+            ->fetchAllAssociative();
+
+        $properties = [];
+        foreach ($rows as $row) {
+            if (trim((string)$row['text']) === '') {
+                continue;
+            }
+            $properties[(int)$row['location']][] = $row;
+        }
+
+        return $properties;
+    }
 }

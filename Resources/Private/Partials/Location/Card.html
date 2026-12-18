@@ -1,0 +1,39 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+<f:comment>
+    Result tile of the location search (AJAX response, Templates/Location/Search.html).
+    Arguments: item (location row with radius = distance in km and properties = icon, text, link), data (tt_content),
+    number (position in the list, same number as the map pin).
+    location-search.js needs data-location-uid and treats links inside the tile as links (no selection).
+</f:comment>
+<div class="loc-card my-3" id="card-{data.uid}-{item.uid}" role="button" tabindex="0"
+     data-location-uid="{item.uid}" data-lat="{item.latitude}" data-lng="{item.longitude}">
+    <div class="loc-card-top">
+        <div class="loc-icon">{number}</div>
+        <div class="loc-card-body">
+            <div class="loc-name">{item.title}</div>
+            <f:if condition="{item.address}">
+                <div class="loc-address"><f:render partial="Icon" arguments="{name: 'geo', class: 'text-muted me-1'}"/>{item.address}</div>
+            </f:if>
+        </div>
+        <div class="loc-dist"><f:render partial="Icon" arguments="{name: 'distance', class: 'me-1'}"/><f:format.number decimals="1" decimalSeparator="," thousandsSeparator=".">{item.radius}</f:format.number> km</div>
+    </div>
+    <f:if condition="{item.properties}">
+        <ul class="loc-tags">
+            <f:for each="{item.properties}" as="property">
+                <li class="loc-tag">
+                    <f:if condition="{property.icon}"><f:render partial="Icon" arguments="{name: property.icon, class: 'me-1'}"/></f:if>
+                    <f:if condition="{property.link}">
+                        <f:then><f:link.typolink parameter="{property.link}" class="loc-tag-link">{property.text}</f:link.typolink></f:then>
+                        <f:else>{property.text}</f:else>
+                    </f:if>
+                </li>
+            </f:for>
+        </ul>
+    </f:if>
+    <div class="loc-meta">
+        <a class="loc-route" href="https://www.google.com/maps/dir/?api=1&destination={item.latitude},{item.longitude}" target="_blank" rel="noopener" title="Route zu {item.title} planen">
+            <f:render partial="Icon" arguments="{name: 'route', class: 'me-1'}"/>Route
+        </a>
+    </div>
+</div>
+</html>

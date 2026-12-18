@@ -15,6 +15,12 @@
       <trans-unit id="settings.chanathalelocations.googleMapId">
         <source>Google Map ID (required for Advanced Markers, falls back to DEMO_MAP_ID)</source>
       </trans-unit>
+      <trans-unit id="settings.chanathalelocations.includeCss">
+        <source>Include the CSS of the extension (Css/pin-search.css)</source>
+      </trans-unit>
+      <trans-unit id="settings.description.chanathalelocations.includeCss">
+        <source>Disable when the site package styles the location search itself (own templates via plugin.tx_chanathalelocations.view, own stylesheet e.g. via page.includeCSS). The JavaScript works without the CSS.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

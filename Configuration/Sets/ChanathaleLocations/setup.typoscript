@@ -1,3 +1,16 @@
 config {
     contentObjectExceptionHandler = 0
 }
+
+# Templates of the location search. A site package adds its own folders with a higher key, only the changed files
+# have to exist there (e.g. Templates/Location/Search.html, Partials/Location/Card.html, Partials/Icon.html):
+#   plugin.tx_chanathalelocations.view.templateRootPaths.20 = EXT:my_sitepackage/Resources/Private/Extensions/Locations/Templates/
+# Without the CSS of the extension (site setting chanathalelocations.includeCss = false) the own stylesheet is loaded
+# by the site package, e.g. page.includeCSS.locations = EXT:my_sitepackage/Resources/Public/Css/locations.css
+plugin.tx_chanathalelocations {
+    view {
+        templateRootPaths.0 = EXT:chanathale_locations/Resources/Private/Templates/
+        partialRootPaths.0 = EXT:chanathale_locations/Resources/Private/Partials/
+        layoutRootPaths.0 = EXT:chanathale_locations/Resources/Private/Layouts/
+    }
+}

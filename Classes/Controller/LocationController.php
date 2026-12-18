@@ -74,8 +74,11 @@ class LocationController extends ActionController
 
         $siteFinder = GeneralUtility::makeInstance(SiteFinder::class);
         $site = $siteFinder->getSiteByPageId($data['pid']);
-        $apiKey = $site->getConfiguration()['settings']['chanathalelocations']['googleApiKey'] ?? '';
-        $mapId = $site->getConfiguration()['settings']['chanathalelocations']['googleMapId'] ?? '';
+        $siteSettings = $site->getSettings();
+        $apiKey = (string)$siteSettings->get('chanathalelocations.googleApiKey', '');
+        $mapId = (string)$siteSettings->get('chanathalelocations.googleMapId', '');
+        // site setting: false when the site package brings its own stylesheet (the JavaScript works without it)
+        $includeCss = (bool)$siteSettings->get('chanathalelocations.includeCss', true);
 
         if (!$isAjax) {
             $filter = new Filter();
@@ -87,9 +90,18 @@ class LocationController extends ActionController
         $this->view->assign('apiKey', $apiKey);
         $this->view->assign('mapId', $mapId);
         $this->view->assign('isAjax', $isAjax);
+        $this->view->assign('includeCss', $includeCss);
 
         if ($isAjax) {
             $resultSet = $this->locationRepository->findByFilter($filter);
+            // generic properties (icon + text, optional link) of each location, as $item.properties in the template
+            $properties = $this->locationRepository->findPropertiesByLocationUids(
+                array_map(static fn (array $row): int => (int)$row['uid'], $resultSet)
+            );
+            foreach ($resultSet as &$row) {
+                $row['properties'] = $properties[(int)$row['uid']] ?? [];
+            }
+            unset($row);
             $this->view->assign('resultSet', $resultSet);
 
             $locations = array_map(static fn (array $row): array => [
@@ -99,6 +111,10 @@ class LocationController extends ActionController
                 'lat' => (float)$row['latitude'],
                 'lng' => (float)$row['longitude'],
                 'distance' => round((float)$row['radius'], 2),
+                'properties' => array_map(static fn (array $property): array => [
+                    'icon' => (string)$property['icon'],
+                    'text' => (string)$property['text'],
+                ], $row['properties']),
             ], $resultSet);
 
             // Stop the page rendering and send only the JSON for the AJAX search (instead of echo + exit)

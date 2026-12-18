@@ -10,3 +10,7 @@ settings:
     default: ''
     type: string
     category: chanathalelocations
+  chanathalelocations.includeCss:
+    default: true
+    type: bool
+    category: chanathalelocations
